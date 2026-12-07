@@ -16,8 +16,20 @@ public class Institucion {
     }
 
     public void setCodigo(String codigo) {
-        this.codigo = codigo;
+        if (codigo == null || codigo.isBlank()) throw new DatoInvalidoException("El codigo no debe ir vacio, ingrese correctamente.");
+
+        String c = codigo.trim();
+        if (!c.startsWith("ENT-") || c.length() != 8) {
+            throw new DatoInvalidoException("El codigo de la Institucion debe tener el formato ENT-001.");
+        }
+        for (int i = 4; i < c.length(); i++) {
+            if (!Character.isDigit(c.charAt(i))) {
+                throw new DatoInvalidoException("Después de ENT- deben ir solo dígitos, por ejemplo ENT-001.");
+            }
+        }
+        this.codigo = c;
     }
+
 
     public String getNombre() {
         return nombre;
