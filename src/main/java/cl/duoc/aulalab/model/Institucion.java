@@ -33,6 +33,18 @@ public class Institucion {
     }
 
     public void setCorreo(String correo) {
-        this.correo = correo;
+        if (correo == null || correo.isBlank()) {
+            throw new DatoInvalidoException("El correo no debe estar vacio, ingrese correctamente.");
+        }
+        int posArroba = correo.indexOf("@");
+        if (posArroba <= 0 || posArroba == correo.length() - 1) {
+            throw new DatoInvalidoException("El correo debe tener la forma nombre@proveedor, por ejemplo juan@gmail.");
+        }
+
+        int posPunto = correo.indexOf(".",posArroba);
+        if (posPunto <= posArroba + 1 || posPunto == correo.length() - 1) {
+            throw new DatoInvalidoException("Despues del proveedor, el correo debe tener un punto y una terminacion, por ejemplo .com o .cl");
+        }
+        this.correo = correo.trim();
     }
 }
