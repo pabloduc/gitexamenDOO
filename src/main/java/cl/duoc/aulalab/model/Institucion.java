@@ -20,7 +20,7 @@ public class Institucion {
 
         String c = codigo.trim();
         if (!c.startsWith("ENT-") || c.length() != 8) {
-            throw new DatoInvalidoException("El codigo de la Institucion debe tener el formato ENT-001.");
+            throw new DatoInvalidoException("El codigo de la Institucion debe tener el formato ENT-0001.");
         }
         for (int i = 4; i < c.length(); i++) {
             if (!Character.isDigit(c.charAt(i))) {
