@@ -24,7 +24,7 @@ public class Institucion {
         }
         for (int i = 4; i < c.length(); i++) {
             if (!Character.isDigit(c.charAt(i))) {
-                throw new DatoInvalidoException("Después de ENT- deben ir solo dígitos, por ejemplo ENT-001.");
+                throw new DatoInvalidoException("Después de ENT- deben ir solo dígitos, por ejemplo ENT-0001.");
             }
         }
         this.codigo = c;
