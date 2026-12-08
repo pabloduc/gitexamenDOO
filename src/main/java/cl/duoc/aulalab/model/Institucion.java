@@ -48,15 +48,26 @@ public class Institucion {
         if (correo == null || correo.isBlank()) {
             throw new DatoInvalidoException("El correo no debe estar vacio, ingrese correctamente.");
         }
+
+        correo = correo.trim();
+
+        if (correo.contains(" ")) {
+            throw new DatoInvalidoException("El correo no debe contener espacios.");
+        }
+
         int posArroba = correo.indexOf("@");
         if (posArroba <= 0 || posArroba == correo.length() - 1) {
             throw new DatoInvalidoException("El correo debe tener la forma nombre@proveedor, por ejemplo juan@gmail.");
+        }
+
+        if (posArroba != correo.lastIndexOf("@")) {
+            throw new DatoInvalidoException("El correo debe contener un solo @.");
         }
 
         int posPunto = correo.indexOf(".",posArroba);
         if (posPunto <= posArroba + 1 || posPunto == correo.length() - 1) {
             throw new DatoInvalidoException("Despues del proveedor, el correo debe tener un punto y una terminacion, por ejemplo .com o .cl");
         }
-        this.correo = correo.trim();
+        this.correo = correo;
     }
 }

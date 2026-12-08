@@ -8,8 +8,8 @@ public class TallerRobotica extends ReservaTaller{
 
     public TallerRobotica(String codigo, String descripcion, int cantidadSesiones, String estado, Institucion institucion, String kit, String modalidad) {
         super(codigo, descripcion, cantidadSesiones, estado, institucion);
-        this.kit = kit;
-        this.modalidad = modalidad;
+        setKit(kit);
+        setModalidad(modalidad);
     }
 
     public String getKit() {
@@ -59,7 +59,7 @@ public class TallerRobotica extends ReservaTaller{
     @Override
     public String obtenerResumen() {
         return "Taller de Robotica" +
-                "| Codigo:" + getCodigo() +
+                "| Codigo: " + getCodigo() +
                 "| Institución: " + getInstitucion().getNombre() +
                 "| Descripcion: " + getDescripcion() +
                 "| Sesiones: " + getCantidadSesiones() +

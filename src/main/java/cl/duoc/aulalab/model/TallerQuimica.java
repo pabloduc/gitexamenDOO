@@ -8,8 +8,8 @@ public class TallerQuimica extends ReservaTaller{
 
     public TallerQuimica(String codigo, String descripcion, int cantidadSesiones, String estado, Institucion institucion, int participantes, String nivel) {
         super(codigo, descripcion, cantidadSesiones, estado, institucion);
-        this.participantes = participantes;
-        this.nivel = nivel;
+        setParticipantes(participantes);
+        setNivel(nivel);
     }
 
     public int getParticipantes() {
