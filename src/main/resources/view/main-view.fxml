@@ -48,9 +48,9 @@
             <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
          </padding>
          <children>
-            <Button fx:id="btnNuevaReserva" mnemonicParsing="false" prefHeight="35.0" prefWidth="140.0" text="Nueva reserva" />
-            <Button fx:id="btnEditar" mnemonicParsing="false" prefHeight="35.0" prefWidth="100.0" text="Editar" />
-            <Button fx:id="btnEliminar" mnemonicParsing="false" prefHeight="35.0" prefWidth="100.0" text="Eliminar" />
+            <Button fx:id="btnNuevaReserva" mnemonicParsing="false" onAction="#nuevaReserva" prefHeight="35.0" prefWidth="140.0" text="Nueva reserva" />
+            <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#editarReserva" prefHeight="35.0" prefWidth="100.0" text="Editar" />
+            <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminarReserva" prefHeight="35.0" prefWidth="100.0" text="Eliminar" />
          </children>
       </HBox>
    </bottom>

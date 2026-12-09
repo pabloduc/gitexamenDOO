@@ -2,6 +2,8 @@ package cl.duoc.aulalab.controller;
 
 import cl.duoc.aulalab.dao.InstitucionDAOMySQL;
 import cl.duoc.aulalab.dao.ReservaTallerDAOMySQL;
+import cl.duoc.aulalab.exception.DatoInvalidoException;
+import cl.duoc.aulalab.exception.PersistenciaException;
 import cl.duoc.aulalab.model.ReservaTaller;
 import cl.duoc.aulalab.model.TallerQuimica;
 import cl.duoc.aulalab.model.TallerRobotica;
@@ -13,9 +15,16 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Locale;
+import java.util.Optional;
 
 public class MainController {
 
@@ -149,20 +158,68 @@ public class MainController {
 
     @FXML
     private void nuevaReserva() {
+        abrirFormulario(null);
 
     }
 
     @FXML
     private void editarReserva() {
+        ReservaTaller reserva =
+                tblReservas.getSelectionModel().getSelectedItem();
+        if (reserva == null) {
+            mostrarError("Debe seleccionar una reserva.");
+            return;
+        }
+        abrirFormulario(reserva);
 
     }
 
     @FXML
     private void eliminarReserva() {
+        ReservaTaller reserva =
+                tblReservas.getSelectionModel().getSelectedItem();
+
+        if (reserva == null) {
+            mostrarError("Debe selecionar una reserva.");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Eliminar reserva");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Desea eliminar la reserva?");
+
+        Optional<ButtonType> respuesta = confirmacion.showAndWait();
+
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+            try{
+                repository.eliminarReserva(reserva.getCodigo());
+                cargarReservas();
+                mostrarInformacion("Reserva eliminada correctamente.");
+
+            } catch (DatoInvalidoException | PersistenciaException e) {
+                mostrarError(e.getMessage());
+            }
+        }
 
     }
 
     private void abrirFormulario(ReservaTaller reserva) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/view/formulario_view.fxml"));
+
+            Parent root = loader.load();
+            FormularioController controller = loader.getController();
+            Stage stage = new Stage();
+            stage.setTitle("Formulario de reserva");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+            cargarReservas();
+        } catch (IOException e) {
+            mostrarError(e.getMessage());
+        }
 
     }
 
