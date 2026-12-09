@@ -17,7 +17,82 @@ public class ReservaTallerDAOMySQL implements ReservaTallerDAO {
 
     @Override
     public List<ReservaTaller> listar() {
-        return List.of();
+        List<ReservaTaller> reservas = new ArrayList<>();
+
+        String sql = """
+            SELECT
+                r.codigo,
+                r.descripcion,
+                r.cantidad_sesiones,
+                r.estado,
+                i.codigo AS codigo_institucion,
+                i.nombre AS nombre_institucion,
+                i.correo AS correo_institucion,
+                q.participantes,
+                q.nivel,
+                ro.kit,
+                ro.modalidad
+            FROM reservataller r
+            INNER JOIN institucion i
+                ON r.codigo_institucion = i.codigo
+            LEFT JOIN taller_quimica q
+                ON r.codigo = q.codigo_reserva
+            LEFT JOIN taller_robotica ro
+                ON r.codigo = ro.codigo_reserva
+            """;
+
+        try (Connection con = ConexionBD.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+
+                Institucion institucion = new Institucion(
+                        rs.getString("codigo_institucion"),
+                        rs.getString("nombre_institucion"),
+                        rs.getString("correo_institucion")
+                );
+
+                String codigo = rs.getString("codigo");
+                String descripcion = rs.getString("descripcion");
+                int sesiones = rs.getInt("cantidad_sesiones");
+                String estado = rs.getString("estado");
+
+                if (rs.getObject("participantes") != null) {
+
+                    TallerQuimica quimica = new TallerQuimica(
+                            codigo,
+                            descripcion,
+                            sesiones,
+                            estado,
+                            institucion,
+                            rs.getInt("participantes"),
+                            rs.getString("nivel")
+                    );
+
+                    reservas.add(quimica);
+
+                } else if (rs.getString("kit") != null) {
+
+                    TallerRobotica robotica = new TallerRobotica(
+                            codigo,
+                            descripcion,
+                            sesiones,
+                            estado,
+                            institucion,
+                            rs.getString("kit"),
+                            rs.getString("modalidad")
+                    );
+
+                    reservas.add(robotica);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al listar reservas", e);
+        }
+
+        return reservas;
     }
 
     @Override
