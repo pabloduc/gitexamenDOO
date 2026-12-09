@@ -229,6 +229,30 @@ public class ReservaTallerDAOMySQL implements ReservaTallerDAO {
 
     @Override
     public boolean existeCodigo(String codigo) {
+
+        String sql = """
+            SELECT COUNT(*)
+            FROM reservataller
+            WHERE codigo = ?
+            """;
+
+        try (Connection con = ConexionBD.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, codigo);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("ERROR al comprobar el codigo de la reserva" , e);
+        }
+
+
         return false;
     }
 }
