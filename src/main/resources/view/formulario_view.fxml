@@ -9,8 +9,8 @@
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
    <children>
-      <Label text="Formulario de reserva" />
-      <Label text="Datos generales" />
+      <Label styleClass="titulo" text="Formulario de reserva" />
+      <Label styleClass="subtitulo" text="Datos generales" />
       <GridPane hgap="15.0" vgap="10.0">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -61,7 +61,7 @@
          </children>
       </GridPane>
       <Separator prefWidth="200.0" />
-      <Label text="Datos específicos del taller" />
+      <Label styleClass="subtitulo" text="Datos específicos del taller" />
       <GridPane hgap="15.0" vgap="10.0">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />

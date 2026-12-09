@@ -215,7 +215,11 @@ public class MainController {
             controller.setReserva(reserva);
             Stage stage = new Stage();
             stage.setTitle("Formulario de reserva");
-            stage.setScene(new Scene(root));
+            Scene scene = new Scene(root);
+
+            scene.getStylesheets().add(
+                    getClass().getResource("/css/estilos.css").toExternalForm());
+            stage.setScene(scene);
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
             cargarReservas();

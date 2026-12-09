@@ -13,6 +13,8 @@ public class HelloApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader
                 (HelloApplication.class.getResource("/view/main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1000, 600);
+        scene.getStylesheets().add(
+                getClass().getResource("/css/estilos.css").toExternalForm());
         stage.setTitle("AulaLab");
         stage.setScene(scene);
         stage.show();
