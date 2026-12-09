@@ -111,3 +111,124 @@ public class ReservaTallerDAOMySQL implements ReservaTallerDAO {
                     ps.setString(5, solicitud.getCodigo());
                     filas = ps.executeUpdate();
                 }
+
+                if (filas == 0) {
+                    throw new SQLException("No existe una reserva con ese código.");
+                }
+
+                if (solicitud instanceof TallerQuimica quimica) {
+
+
+
+                String sqlQuimica = """
+                        UPDATE taller_quimica
+                        SET participantes = ?,
+                            nivel = ?
+                        WHERE codigo_reserva = ?
+                        """;
+                    try (PreparedStatement ps = con.prepareStatement(sqlQuimica)) {
+
+                        ps.setInt(1, quimica.getParticipantes());
+                        ps.setString(2, quimica.getNivel());
+                        ps.setString(3, quimica.getCodigo());
+
+                    filas =   ps.executeUpdate();
+                    }
+                    if (filas == 0) {
+                       throw new SQLException("no existe tallerQuimica con ese codigo");
+                    }
+
+                } else if (solicitud instanceof TallerRobotica robotica) {
+
+                    String sqlRobotica = """
+                        UPDATE taller_robotica
+                        SET kit = ?,
+                            modalidad = ?
+                        WHERE codigo_reserva = ?
+                        """;
+
+                    try (PreparedStatement ps = con.prepareStatement(sqlRobotica)) {
+
+                        ps.setString(1, robotica.getKit());
+                        ps.setString(2, robotica.getModalidad());
+                        ps.setString(3, robotica.getCodigo());
+
+                    filas = ps.executeUpdate();
+                    }
+                    if (filas == 0) {
+                        throw new SQLException("no existe un tallerRobotica con ese codigo ");
+                    }
+                }
+
+                con.commit();
+
+            } catch (SQLException | PersistenciaException e) {
+                con.rollback();
+                throw e;
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al actualizar reserva", e);
+        }
+    }
+
+    @Override
+    public void eliminar(String codigo) {
+        String sqlQuimica = """
+            DELETE FROM taller_quimica
+            WHERE codigo_reserva = ?
+            """;
+
+        String sqlRobotica = """
+            DELETE FROM taller_robotica
+            WHERE codigo_reserva = ?
+            """;
+
+        String sqlReserva = """
+            DELETE FROM reservataller
+            WHERE codigo = ?
+            """;
+
+        try (Connection con = ConexionBD.getConexion()) {
+
+            con.setAutoCommit(false);
+
+            try {
+
+                try (PreparedStatement ps = con.prepareStatement(sqlQuimica)) {
+                    ps.setString(1, codigo);
+                    ps.executeUpdate();
+                }
+
+                try (PreparedStatement ps = con.prepareStatement(sqlRobotica)) {
+                    ps.setString(1, codigo);
+                    ps.executeUpdate();
+                }
+
+                try (PreparedStatement ps = con.prepareStatement(sqlReserva)) {
+                    ps.setString(1, codigo);
+
+                    int filas = ps.executeUpdate();
+
+                    if (filas == 0) {
+                        throw new SQLException("No existe una reserva con ese código.");
+                    }
+                }
+
+                con.commit();
+
+            } catch (SQLException | PersistenciaException e) {
+                con.rollback();
+                throw e;
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al eliminar reserva", e);
+        }
+    }
+
+    @Override
+    public boolean existeCodigo(String codigo) {
+        return false;
+    }
+}
