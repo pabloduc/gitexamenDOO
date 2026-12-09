@@ -5,6 +5,8 @@ import cl.duoc.aulalab.dao.ReservaTallerDAO;
 import cl.duoc.aulalab.exception.DatoInvalidoException;
 import cl.duoc.aulalab.model.Institucion;
 import cl.duoc.aulalab.model.ReservaTaller;
+import cl.duoc.aulalab.model.TallerQuimica;
+import cl.duoc.aulalab.model.TallerRobotica;
 
 import java.util.List;
 
@@ -35,6 +37,50 @@ public class AulaLabRepository {
         }
 
         institucionDAO.insertar(institucion);
+    }
+
+    public List<ReservaTaller> listarReservas() {
+        return reservaTallerDAO.listar();
+    }
+
+    public boolean existeCodigo(String codigo) {
+        return reservaTallerDAO.existeCodigo(codigo);
+    }
+
+    private int contarQuimicaActivos() {
+        int contador = 0;
+
+        for (ReservaTaller reserva : listarReservas()) {
+            if (reserva instanceof TallerQuimica
+                    && !reserva.getEstado().equals("Finalizada")) {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
+    private int contarRoboticaActivos() {
+        int contador = 0;
+
+        for (ReservaTaller reserva : listarReservas()) {
+            if (reserva instanceof TallerRobotica
+                    && !reserva.getEstado().equals("Finalizada")) {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
+    public void registrarReserva(ReservaTaller reserva) {
+
+    }
+
+    public void actualizarReserva(ReservaTaller reserva) {
+
+    }
+
+    public void eliminarReserva(String codigo) {
+
     }
 }
 
