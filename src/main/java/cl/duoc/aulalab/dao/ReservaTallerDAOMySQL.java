@@ -2,6 +2,7 @@ package cl.duoc.aulalab.dao;
 
 import cl.duoc.aulalab.conexion.ConexionBD;
 import cl.duoc.aulalab.exception.PersistenciaException;
+import cl.duoc.aulalab.model.Institucion;
 import cl.duoc.aulalab.model.ReservaTaller;
 import cl.duoc.aulalab.model.TallerQuimica;
 import cl.duoc.aulalab.model.TallerRobotica;

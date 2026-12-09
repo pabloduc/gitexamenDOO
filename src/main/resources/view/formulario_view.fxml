@@ -1,14 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
-
-</AnchorPane>
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="650.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.aulalab.controller.FormularioController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   <children>
+      <Label styleClass="titulo" text="Formulario de reserva" />
+      <Label styleClass="subtitulo" text="Datos generales" />
+      <GridPane hgap="15.0" vgap="10.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label text="Cantidad de sesiones" GridPane.rowIndex="3" />
+            <Label text="Estado" GridPane.rowIndex="4" />
+            <Label text="Institución" GridPane.rowIndex="5" />
+            <Label text="Código" />
+            <Label text="Tipo de taller" GridPane.rowIndex="1" />
+            <Label text="Descripción" GridPane.rowIndex="2" />
+            <TextField fx:id="txtCodigo" GridPane.columnIndex="1" />
+            <ComboBox fx:id="cboTipo" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextArea fx:id="txtDescripcion" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <TextField fx:id="txtSesiones" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <ComboBox fx:id="cboEstado" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <ComboBox fx:id="cboInstitucion" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+         </children>
+      </GridPane>
+      <Separator prefWidth="200.0" />
+      <CheckBox fx:id="chkNuevaInstitucion" mnemonicParsing="false" text="Registrar nueva institución" />
+      <GridPane hgap="15.0" vgap="10.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label text="Código institución" />
+            <Label text="Nombre institución" GridPane.rowIndex="1" />
+            <Label text="Correo institución" GridPane.rowIndex="2" />
+            <TextField fx:id="txtCodigoInstitucion" promptText="ENT-0001" GridPane.columnIndex="1" />
+            <TextField fx:id="txtNombreInstitucion" promptText="Nombre de la institución" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="txtCorreoInstitucion" promptText="contacto@ejemplo.cl" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+         </children>
+      </GridPane>
+      <Separator prefWidth="200.0" />
+      <Label styleClass="subtitulo" text="Datos específicos del taller" />
+      <GridPane hgap="15.0" vgap="10.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label text="Participantes" />
+            <Label text="Nivel" GridPane.rowIndex="1" />
+            <Label text="Kit" GridPane.rowIndex="2" />
+            <Label text="Modalidad" GridPane.rowIndex="3" />
+            <TextField fx:id="txtParticipantes" promptText="1 a 500" GridPane.columnIndex="1" />
+            <ComboBox fx:id="cboNivel" prefWidth="150.0" promptText="Seleccionar nivel" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cboKit" prefWidth="150.0" promptText="Seleccionar kit" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <ComboBox fx:id="cboModalidad" prefWidth="150.0" promptText="Seleccionar modalidad" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+         </children>
+      </GridPane>
+      <Separator prefWidth="200.0" />
+      <HBox alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
+         <padding>
+            <Insets bottom="10.0" top="10.0" />
+         </padding>
+         <children>
+            <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#guardar" prefHeight="35.0" prefWidth="120.0" text="Guardar" />
+            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#cancelar" prefHeight="35.0" prefWidth="120.0" text="Cancelar" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

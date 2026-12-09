@@ -5,5 +5,6 @@ module cl.duoc.aulalab {
 
 
     opens cl.duoc.aulalab to javafx.fxml;
+    opens cl.duoc.aulalab.controller to javafx.fxml;
     exports cl.duoc.aulalab;
 }
