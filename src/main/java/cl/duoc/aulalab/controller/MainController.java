@@ -211,6 +211,8 @@ public class MainController {
 
             Parent root = loader.load();
             FormularioController controller = loader.getController();
+            controller.setRepository(repository);
+            controller.setReserva(reserva);
             Stage stage = new Stage();
             stage.setTitle("Formulario de reserva");
             stage.setScene(new Scene(root));
