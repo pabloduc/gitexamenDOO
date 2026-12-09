@@ -72,14 +72,99 @@ public class AulaLabRepository {
     }
 
     public void registrarReserva(ReservaTaller reserva) {
+        if (reserva == null) {
+            throw new DatoInvalidoException(
+                    "La reserva no puede ser nula.");
+        }
+
+        if (existeCodigo(reserva.getCodigo())) {
+            throw new DatoInvalidoException(
+                    "El codigo de la reserva ya existe.");
+        }
+
+        if (buscarInstitucionPorCodigo(reserva.getInstitucion().getCodigo()) == null) {
+            throw new DatoInvalidoException(
+                    "La institución no esta registrado.");
+        }
+
+        if (!reserva.getEstado().equals("Pendiente")) {
+            throw new DatoInvalidoException(
+                    "La reserva debe comenzar como Pendiente.");
+        }
+
+        if (reserva instanceof TallerQuimica && contarQuimicaActivos() >= 10) {
+            throw new DatoInvalidoException(
+                    "Se alcanzo el limite de talleres de Quimica activos.");
+        }
+
+        if (reserva instanceof TallerRobotica && contarRoboticaActivos() >= 8) {
+            throw new DatoInvalidoException(
+                    "Se alcanzo el limite de talleres de Robotica activas.");
+        }
+
+        reservaTallerDAO.insertar(reserva);
 
     }
 
     public void actualizarReserva(ReservaTaller reserva) {
+        if (reserva == null) {
+            throw new DatoInvalidoException(
+                    "La reserva no puede ser nula.");
+        }
+
+        if (!existeCodigo(reserva.getCodigo())) {
+            throw new DatoInvalidoException(
+                    "El codigo de la reserva no existe.");
+        }
+
+        if (buscarInstitucionPorCodigo(reserva.getInstitucion().getCodigo()) == null) {
+            throw new DatoInvalidoException(
+                    "La institución no esta registrado.");
+        }
+
+        int quimicaActivos = 0;
+        int roboticaActivos = 0;
+
+        for (ReservaTaller r : listarReservas()) {
+            if (!r.getCodigo().equals(reserva.getCodigo())
+                && !r.getEstado().equals("Finalizada")) {
+
+                if (r instanceof TallerQuimica) {
+                    quimicaActivos++;
+                }
+
+                if (r instanceof TallerRobotica) {
+                    roboticaActivos++;
+                }
+
+            }
+        }
+
+        if (!reserva.getEstado().equals("Finalizada")) {
+
+            if (reserva instanceof TallerQuimica && quimicaActivos >= 10) {
+                throw new DatoInvalidoException("Se alcanzo el limite de talleres de Quimica activos.");
+            }
+
+            if (reserva instanceof TallerRobotica && roboticaActivos >= 8) {
+                throw new DatoInvalidoException("Se alcanzo el limite de talleres de Robotica activos.");
+            }
+
+        }
+        reservaTallerDAO.actualizar(reserva);
+
 
     }
 
     public void eliminarReserva(String codigo) {
+        if (codigo == null || codigo.isBlank()) {
+            throw new DatoInvalidoException("El codigo no puede ser nulo.");
+        }
+
+        if(!existeCodigo(codigo)) {
+            throw new DatoInvalidoException("El codigo de la reserva no existe.");
+        }
+        reservaTallerDAO.eliminar(codigo);
 
     }
 }
